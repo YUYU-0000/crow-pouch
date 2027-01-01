@@ -1,0 +1,21 @@
+{
+  "root": "../../fox-cabin",
+  "page": "index.html?sidebar=1&hour={hour}",
+  "canvas": "#room",
+  "size": [120, 90],
+  "viewport": [480, 340],
+  "state": "[Nest.mealShow.mode(), Nest.fox.state, Nest.feed.value()]",
+  "pet": "[Nest.fox.x, Nest.fox.y - 6]",
+  "images": "Object.entries(Nest.img).filter(([k, v]) => !v || !(v.width > 0)).map((x) => x[0])",
+  "actions": {
+    "hungry": "Nest.force.hungry()",
+    "cry": "Nest.force.cry()",
+    "crySleep": "Nest.force.crySleep()",
+    "ghostCookie": "Nest.force.ghostCookie()",
+    "wakeFind": "Nest.force.wakeFind()",
+    "refillReact": "Nest.force.refillReact()",
+    "refillWhileCrying": "Nest.force.refillWhileCrying()",
+    "tooFull": "Nest.force.tooFull()",
+    "leafPounce": "Nest.force.leafPounce()"
+  }
+}
