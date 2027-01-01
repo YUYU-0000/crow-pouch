@@ -1,11 +1,11 @@
-"""画像素动图常用的几样。直接跑可以把动图拼成一张：python pixel.py a.gif 0.5,1,2.5"""
+"""画像素动图常用的函数，单独运行会把动图按秒数挑帧拼成一张。"""
 import sys
 from collections import Counter
 from PIL import Image
 
 
 def edge(im, color):
-    """给露在外面的颜色补上描边"""
+    """给露在外面的颜色补上描边。"""
     out, (w, h) = im.copy(), im.size
     for y in range(h):
         for x in range(w):
@@ -22,7 +22,7 @@ def edge(im, color):
 
 
 def cut_rows(im, rows, col=5):
-    """抽掉几行来压扁，同时在 col 那列加宽同样的格数。rows 挑身子里的行，别挑脸"""
+    """抽掉身子里的几行来压扁，同时在 col 那列加宽。"""
     cut, k = set(rows), len(rows)
     ys = [y for y in range(im.height) if y not in cut]
     xs = list(range(col)) + [col] * k + list(range(col, im.width))
@@ -34,7 +34,7 @@ def cut_rows(im, rows, col=5):
 
 
 def recolor(im, table):
-    """table 写成 {(旧色): (新色)}，透明度不动"""
+    """按表换颜色，透明度不动。"""
     out = im.copy()
     for y in range(im.height):
         for x in range(im.width):
@@ -45,7 +45,7 @@ def recolor(im, table):
 
 
 def save_gif(frames, path, scale=8, ms=60, keep=()):
-    """frames 是原大小的图。keep 放一定要留住的颜色，眼睛腮红眼泪这些"""
+    """存动图，keep 里的颜色一定留住。"""
     frames = [f.convert('RGB') for f in frames]
     count = Counter()
     for f in frames:
@@ -59,7 +59,7 @@ def save_gif(frames, path, scale=8, ms=60, keep=()):
 
 
 def relight(im, mask, pattern, reach=6, gain=1.0):
-    """换花纹，留光照。mask 是要换的格子，pattern(x, y) 返回那一格的 (r, g, b) 倍数，平均是 1"""
+    """换花纹，留光照，pattern 返回每一格的明暗倍数。"""
     import numpy as np
     src = np.array(im.convert('RGB')).astype(float)
     m = np.array(mask.convert('L')) > 127
@@ -72,7 +72,7 @@ def relight(im, mask, pattern, reach=6, gain=1.0):
 
 
 def sheet(path, times, out='sheet.png', width=300, cols=6):
-    """按秒数挑几帧拼成一张"""
+    """按秒数挑几帧拼成一张。"""
     g, starts, t = Image.open(path), [], 0
     for k in range(g.n_frames):
         g.seek(k)

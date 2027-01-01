@@ -1,4 +1,4 @@
-"""让网页桌宠自己演动画，截图，试打断，乱点。用法见 README。"""
+"""让网页桌宠自己演动画，并截图。"""
 import argparse, functools, http.server, io, json, os, random, threading
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -34,7 +34,7 @@ class Pet:
         return self.js(self.cfg['state'])
 
     def at(self, x, y):
-        """像素坐标换成页面坐标"""
+        """像素坐标换成页面坐标。"""
         r = self.js("(() => { const c = document.querySelector('%s').getBoundingClientRect(); return [c.x, c.y, c.width, c.height]; })()" % self.cfg['canvas'])
         w, h = self.cfg['size']
         return r[0] + (x + .5) * r[2] / w, r[1] + (y + .5) * r[3] / h

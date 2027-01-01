@@ -1,4 +1,4 @@
-"""翻图：没人用的，发虚的，夹带信息的。只报不删。用法 python png_audit.py 项目文件夹 [图片文件夹] [代码文件夹]"""
+"""找没人用的图，边缘发虚的图，夹带信息的图。"""
 import glob, os, re, struct, sys
 from PIL import Image
 
@@ -23,7 +23,7 @@ def chunks(path):
 
 
 def used(name):
-    """整个名字出现过，或者去掉开头一段以后出现过，比如 fox_sit_0 写成 sit_0"""
+    """整个名字或去掉开头一段的名字在代码里出现过。"""
     return name in words or ('_' in name and name.split('_', 1)[1] in words)
 
 
